@@ -1,0 +1,188 @@
+body {
+  font-family: sans-serif;
+  margin: 0; /* Remove default margin */
+  background-color: #f0f2f5;
+  overflow: hidden; /* Prevent body scroll */
+}
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  position: relative; /* For positioning the toggle button */
+}
+
+.side-panel {
+  width: 250px;
+  padding: 1rem;
+  background-color: #fff;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease-in-out;
+  flex-shrink: 0; /* Prevent panel from shrinking */
+}
+
+.app-layout.panel-closed .side-panel {
+  margin-left: -250px;
+}
+
+.panel-toggle-btn {
+  position: absolute;
+  top: 50%;
+  left: 250px; /* Initial position */
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-left: none;
+  border-radius: 0 50% 50% 0;
+  width: 25px;
+  height: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: left 0.3s ease-in-out;
+}
+
+.app-layout.panel-closed .panel-toggle-btn {
+  left: 0;
+}
+
+.editor-container {
+  flex-grow: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.ProseMirror {
+  border: 1px solid #ccc;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  min-height: 200px;
+  flex-grow: 1; /* Make editor grow to fill space */
+  background-color: #fff;
+}
+
+.ProseMirror:focus {
+  outline: none;
+  border-color: #68b4f7;
+}
+
+.menu-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.menu-bar button {
+  border: 1px solid #ccc;
+  background-color: white;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 38px; /* Set a min-width for icon buttons */
+  text-align: center;
+  display: inline-flex; /* Align icon and text */
+  align-items: center;   /* Align icon and text */
+  gap: 0.3rem;           /* Space between icon and text */
+}
+
+.menu-bar button i {
+  font-size: 1.1em;
+}
+
+.menu-bar button.is-active {
+  background-color: #f0f0f0;
+  border-color: #aaa;
+}
+
+/* Styles for Side Panel Buttons */
+.side-panel .file-operations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Space between buttons */
+}
+
+.side-panel .file-operations button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.side-panel .file-operations button:hover {
+  background-color: #f0f0f0;
+}
+
+/* ===== StatusBar ===== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* Add space between items */
+  padding: 0.25rem 0.75rem;
+  border-top: 1px solid #ddd;
+  background-color: #fafafa;
+  font-size: 0.8rem;
+  color: #555;
+  margin-top: auto; /* Push to the bottom of the flex container */
+  flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.status-bar__item {
+  /* Individual item styling can go here if needed */
+}
+
+/* ===== Command List (Slash Command) ===== */
+.tippy-box[data-animation=fade][data-state=hidden] {
+  opacity: 0;
+}
+
+.tippy-box {
+  position: relative;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  color: #000;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  outline: 0;
+  transition-property: transform, visibility, opacity;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tippy-content {
+  position: relative;
+  padding: 0.2rem;
+  z-index: 1;
+}
+
+.items {
+  position: relative;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  font-size: 0.9rem;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0.4rem;
+}
+
+.item.is-selected {
+  background-color: #68b4f7;
+  color: #fff;
+}
